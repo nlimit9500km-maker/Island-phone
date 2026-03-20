@@ -1,0 +1,5 @@
+{
+  "name": "AI Mobile Chat",
+  "description": "A mobile-like AI chat app with Worldbook and custom API settings.",
+  "requestFramePermissions": []
+}
