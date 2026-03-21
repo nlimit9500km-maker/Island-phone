@@ -36,11 +36,11 @@ export function RenovationApp({ onBack, currentWallpaper, setWallpaper }: Props)
           <div className="flex justify-between gap-4">
             {/* Lock Screen Preview */}
             <div className="flex-1 flex flex-col items-center">
-              <div className="w-full aspect-[9/19.5] rounded-3xl overflow-hidden border-4 border-gray-200 shadow-sm relative">
+              <div className="w-full aspect-square rounded-2xl overflow-hidden border-4 border-gray-200 shadow-sm relative">
                 <img src={currentWallpaper} alt="Lock Screen" className="w-full h-full object-cover" />
-                <div className="absolute top-8 left-0 right-0 text-center text-white drop-shadow-md">
-                  <div className="text-5xl font-light tracking-tight">9:41</div>
-                  <div className="text-sm font-medium mt-1">Friday, March 20</div>
+                <div className="absolute top-4 left-2 text-white drop-shadow-md">
+                  <div className="text-3xl font-light tracking-tight">9:41</div>
+                  <div className="text-[10px] font-medium text-blue-300 mt-0.5">Friday, March 20</div>
                 </div>
               </div>
               <span className="mt-3 text-[13px] text-gray-500 font-medium">锁定屏幕</span>
@@ -48,14 +48,13 @@ export function RenovationApp({ onBack, currentWallpaper, setWallpaper }: Props)
 
             {/* Home Screen Preview */}
             <div className="flex-1 flex flex-col items-center">
-              <div className="w-full aspect-[9/19.5] rounded-3xl overflow-hidden border-4 border-gray-200 shadow-sm relative">
+              <div className="w-full aspect-square rounded-2xl overflow-hidden border-4 border-gray-200 shadow-sm relative">
                 <img src={currentWallpaper} alt="Home Screen" className="w-full h-full object-cover" />
-                <div className="absolute inset-0 p-3 grid grid-cols-4 gap-2 content-start">
-                  {[...Array(12)].map((_, i) => (
-                    <div key={i} className="aspect-square rounded-xl bg-white/40 backdrop-blur-sm"></div>
+                <div className="absolute inset-0 p-2 grid grid-cols-4 gap-1 content-start">
+                  {[...Array(8)].map((_, i) => (
+                    <div key={i} className="aspect-square rounded-lg bg-white/40 backdrop-blur-sm"></div>
                   ))}
                 </div>
-                <div className="absolute bottom-2 left-1/2 -translate-x-1/2 w-2/3 h-12 rounded-2xl bg-white/40 backdrop-blur-sm"></div>
               </div>
               <span className="mt-3 text-[13px] text-gray-500 font-medium">主屏幕</span>
             </div>

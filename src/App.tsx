@@ -54,7 +54,7 @@ export default function App() {
             <div className="absolute top-3 left-1/2 -translate-x-1/2 w-[120px] h-[35px] bg-black rounded-full z-[80]"></div>
           )}
 
-          <StatusBar isDark={activeApp !== 'home' && !isLocked} />
+          <StatusBar isDark={activeApp !== 'home' && !isLocked} isLockScreen={isLocked} />
 
           <AnimatePresence>
             {isLocked ? (

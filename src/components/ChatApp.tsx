@@ -1,5 +1,5 @@
 import { ChevronLeft, Loader2, Plus, MoreHorizontal, Mic, Smile, PlusCircle, MessageCircle, Users, Compass, User, Link, Send, Edit3, Star, Settings, ChevronRight, Aperture, Smartphone, Frown, Meh, Briefcase, Coffee, Activity, Moon, Music, Search } from 'lucide-react';
-import { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Message, AppSettings, WorldbookEntry, Friend } from '../types';
 import { GoogleGenAI } from '@google/genai';
 

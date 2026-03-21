@@ -1,12 +1,13 @@
-import { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
 import { Lock, Flashlight, Camera } from 'lucide-react';
 
-interface Props {
+interface LockScreenProps {
   onUnlock: () => void;
+  key?: string;
 }
 
-export function LockScreen({ onUnlock }: Props) {
+export function LockScreen({ onUnlock }: LockScreenProps) {
   const [time, setTime] = useState(new Date());
 
   useEffect(() => {
