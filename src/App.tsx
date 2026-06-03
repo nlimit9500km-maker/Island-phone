@@ -26,7 +26,7 @@ export default function App() {
   const [friends, setFriends] = useLocalStorage<Friend[]>('app_friends', [
     { id: 'default', name: 'AI Assistant', avatar: 'https://api.dicebear.com/7.x/bottts/svg?seed=AI', bio: 'I am a helpful AI assistant.' }
   ]);
-  const [wallpaper, setWallpaper] = useLocalStorage<string>('app_wallpaper', 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1000&auto=format&fit=crop');
+  const [wallpaper, setWallpaper] = useLocalStorage<string>('app_wallpaper_new', 'https://i.postimg.cc/pXh7Z0bF/wei-xin-tu-pian-20260324001947-25-4.png');
 
   const handleBack = () => setActiveApp('home');
 
