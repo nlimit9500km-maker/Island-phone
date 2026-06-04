@@ -14,6 +14,8 @@ export interface Message {
   friendId?: string;
   role: 'user' | 'model';
   content: string;
+  type?: 'text' | 'voice';
+  voiceDuration?: number;
 }
 
 export interface WorldbookEntry {

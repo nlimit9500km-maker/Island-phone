@@ -5,9 +5,13 @@ interface Props {
   onBack: () => void;
   currentWallpaper: string;
   setWallpaper: (url: string) => void;
+  lockScreenBlur: number;
+  setLockScreenBlur: (v: number) => void;
+  homeScreenBlur: number;
+  setHomeScreenBlur: (v: number) => void;
 }
 
-export function RenovationApp({ onBack, currentWallpaper, setWallpaper }: Props) {
+export function RenovationApp({ onBack, currentWallpaper, setWallpaper, lockScreenBlur, setLockScreenBlur, homeScreenBlur, setHomeScreenBlur }: Props) {
   const [showAddModal, setShowAddModal] = useState(false);
   const [newUrl, setNewUrl] = useState('');
 
@@ -37,10 +41,11 @@ export function RenovationApp({ onBack, currentWallpaper, setWallpaper }: Props)
             {/* Lock Screen Preview */}
             <div className="flex-1 flex flex-col items-center">
               <div className="w-full aspect-square rounded-2xl overflow-hidden border-4 border-gray-200 shadow-sm relative">
-                <img src={currentWallpaper} alt="Lock Screen" className="w-full h-full object-cover" />
+                <img src={currentWallpaper} alt="Lock Screen" className="w-full h-full object-cover" style={{ filter: `blur(${lockScreenBlur}px)`, transform: 'scale(1.1)' }} />
+                <div className="absolute inset-0 bg-black/10"></div>
                 <div className="absolute top-4 left-2 text-white drop-shadow-md">
                   <div className="text-3xl font-light tracking-tight">9:41</div>
-                  <div className="text-[10px] font-medium text-blue-300 mt-0.5">Friday, March 20</div>
+                  <div className="text-[10px] font-medium text-blue-300 mt-0.5 bg-white/20 backdrop-blur-md px-1.5 py-0.5 rounded-full inline-block">Friday, March 20</div>
                 </div>
               </div>
               <span className="mt-3 text-[13px] text-gray-500 font-medium">锁定屏幕</span>
@@ -49,7 +54,7 @@ export function RenovationApp({ onBack, currentWallpaper, setWallpaper }: Props)
             {/* Home Screen Preview */}
             <div className="flex-1 flex flex-col items-center">
               <div className="w-full aspect-square rounded-2xl overflow-hidden border-4 border-gray-200 shadow-sm relative">
-                <img src={currentWallpaper} alt="Home Screen" className="w-full h-full object-cover" />
+                <img src={currentWallpaper} alt="Home Screen" className="w-full h-full object-cover" style={{ filter: `blur(${homeScreenBlur}px)`, transform: 'scale(1.1)' }} />
                 <div className="absolute inset-0 p-2 grid grid-cols-4 gap-1 content-start">
                   {[...Array(8)].map((_, i) => (
                     <div key={i} className="aspect-square rounded-lg bg-white/40 backdrop-blur-sm"></div>
@@ -68,6 +73,37 @@ export function RenovationApp({ onBack, currentWallpaper, setWallpaper }: Props)
               <Plus size={20} strokeWidth={2.5} />
               添加新墙纸
             </button>
+          </div>
+        </div>
+
+        {/* Blur Controls */}
+        <div className="px-4 mt-8">
+          <h2 className="text-[13px] text-gray-500 uppercase px-4 mb-2 tracking-wide font-medium">模糊效果设定</h2>
+          <div className="bg-white rounded-xl overflow-hidden px-4 py-2">
+            <div className="py-3 border-b border-gray-100 flex flex-col gap-2">
+              <div className="flex justify-between items-center">
+                <span className="text-[17px]">锁定屏幕模糊度</span>
+                <span className="text-[15px] text-gray-500">{lockScreenBlur} px</span>
+              </div>
+              <input 
+                type="range" min="0" max="20" step="1" 
+                value={lockScreenBlur} 
+                onChange={e => setLockScreenBlur(Number(e.target.value))} 
+                className="w-full h-1 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-blue-500" 
+              />
+            </div>
+            <div className="py-3 flex flex-col gap-2">
+              <div className="flex justify-between items-center">
+                <span className="text-[17px]">主屏幕模糊度</span>
+                <span className="text-[15px] text-gray-500">{homeScreenBlur} px</span>
+              </div>
+              <input 
+                type="range" min="0" max="20" step="1" 
+                value={homeScreenBlur} 
+                onChange={e => setHomeScreenBlur(Number(e.target.value))} 
+                className="w-full h-1 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-blue-500" 
+              />
+            </div>
           </div>
         </div>
 

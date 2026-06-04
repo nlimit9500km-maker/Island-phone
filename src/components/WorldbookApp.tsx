@@ -32,7 +32,7 @@ export function WorldbookApp({ worldbook, setWorldbook, onBack }: Props) {
 
   return (
     <div className="flex flex-col h-full bg-gray-50 text-black">
-      <div className="pt-12 pb-3 flex items-center px-4 border-b bg-white shrink-0">
+      <div className="pt-[60px] pb-3 flex items-center px-4 border-b bg-white shrink-0">
         <button onClick={onBack} className="p-2 -ml-2 text-blue-500 flex items-center">
           <ChevronLeft size={24} />
           <span>Back</span>

@@ -14,7 +14,7 @@ export function SettingsApp({ settings, setSettings, onBack }: Props) {
 
   return (
     <div className="flex flex-col h-full bg-gray-50 text-black">
-      <div className="pt-12 pb-3 flex items-center px-4 border-b bg-white shrink-0">
+      <div className="pt-[60px] pb-3 flex items-center px-4 border-b bg-white shrink-0">
         <button onClick={onBack} className="p-2 -ml-2 text-blue-500 flex items-center">
           <ChevronLeft size={24} />
           <span>Back</span>
@@ -49,7 +49,7 @@ export function SettingsApp({ settings, setSettings, onBack }: Props) {
               <label className="text-sm font-medium">Model Name</label>
               <input
                 type="text"
-                placeholder="e.g. gpt-4o or gemini-3.1-flash-preview"
+                placeholder="e.g. gpt-4o or gemini-3.5-flash"
                 className="w-full mt-1 outline-none text-gray-700 bg-transparent"
                 value={settings.model}
                 onChange={(e) => handleChange('model', e.target.value)}
